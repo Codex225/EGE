@@ -1,27 +1,15 @@
-class Platypus:
-    def __init__(self, name):
-        self.name = name
+def sad_view(text):
+    result = {}
+    for i, word in enumerate(text.split()):
+        low = word.lower()
+        seen = set()
+        for j, ch in enumerate(low):
+            if ch.isalpha() and ch not in seen:
+                seen.add(ch)
+                result.setdefault(ch, []).append((i, j))
+    for pairs in result.values():
+        pairs.sort()
+    return result
 
-    def get_name(self):
-        return f"Меня зовут {self.name}"
-
-    def make_sound(self):
-        return f"{self.name} издаёт звук: Кря-кря!"
-
-
-class BabyPlatypus(Platypus):
-    def __init__(self, name, weight):
-        super().__init__(name)
-        self.weight = weight
-
-    def get_weight(self):
-        return f"Мой вес: {self.weight} грамм"
-
-    def make_sound(self):
-        return f"{self.name} пищит: Пи-пи!"
-
-
-adult = Platypus("Перри")
-print(adult.make_sound())
-baby = BabyPlatypus("Малыш", 500)
-print(baby.make_sound())
+rain = "It was raining hard"
+print(sad_view(rain))
